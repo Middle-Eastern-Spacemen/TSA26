@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b77kbsvb4ax85"]
+
+[ext_resource type="Script" uid="uid://drh82h23nmwn1" path="res://naveed.gd" id="1_hwt5a"]
+[ext_resource type="Texture2D" uid="uid://b0jbt30mvvmth" path="res://icon.svg" id="1_wj5vi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8mpmi"]
+radius = 31.0
+height = 92.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1882459858]
+script = ExtResource("1_hwt5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=556467627]
+position = Vector2(-0.5, 2.861023e-06)
+scale = Vector2(0.4765625, 0.71875)
+texture = ExtResource("1_wj5vi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1196603290]
+shape = SubResource("CapsuleShape2D_8mpmi")
