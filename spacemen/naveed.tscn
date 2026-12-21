@@ -1,19 +1,83 @@
 [gd_scene format=3 uid="uid://b77kbsvb4ax85"]
 
 [ext_resource type="Script" uid="uid://drh82h23nmwn1" path="res://naveed.gd" id="1_hwt5a"]
-[ext_resource type="Texture2D" uid="uid://b0jbt30mvvmth" path="res://icon.svg" id="1_wj5vi"]
+[ext_resource type="Texture2D" uid="uid://dxoth8kgx6rua" path="res://assets/character/idle_sheet.png" id="2_7tyde"]
+[ext_resource type="Texture2D" uid="uid://cp4mtabwaitqc" path="res://assets/character/fall-sheet.png" id="3_wkwej"]
+[ext_resource type="Texture2D" uid="uid://b7wtw7tunkufe" path="res://assets/desert/walk_sheet.png" id="4_qa0o2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ubpw"]
+atlas = ExtResource("2_7tyde")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atm1m"]
+atlas = ExtResource("2_7tyde")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4m6t"]
+atlas = ExtResource("3_wkwej")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce7cy"]
+atlas = ExtResource("3_wkwej")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ob61q"]
+atlas = ExtResource("4_qa0o2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64881"]
+atlas = ExtResource("4_qa0o2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8mpmi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ubpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atm1m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4m6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce7cy")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ob61q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64881")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8mpmi"]
-radius = 31.0
+radius = 14.0
 height = 92.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1882459858]
 script = ExtResource("1_hwt5a")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=556467627]
-position = Vector2(-0.5, 2.861023e-06)
-scale = Vector2(0.4765625, 0.71875)
-texture = ExtResource("1_wj5vi")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=130437012]
+texture_filter = 1
+position = Vector2(3, 7.1525574e-07)
+scale = Vector2(5.5, 5.5000005)
+sprite_frames = SubResource("SpriteFrames_8mpmi")
+frame_progress = 0.15747002
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1196603290]
 shape = SubResource("CapsuleShape2D_8mpmi")

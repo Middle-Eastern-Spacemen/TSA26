@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b0jbt30mvvmth" path="res://icon.svg" id="1_7lv27"]
 [ext_resource type="PackedScene" uid="uid://b77kbsvb4ax85" path="res://naveed.tscn" id="2_n1k6a"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jncs5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7lv27"]
 texture = ExtResource("1_7lv27")
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
@@ -33,7 +33,7 @@ texture = ExtResource("1_7lv27")
 [sub_resource type="TileSet" id="TileSet_8mpmi"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_jncs5")
+sources/0 = SubResource("TileSetAtlasSource_7lv27")
 
 [node name="UndergearedCity" type="Node2D" unique_id=349261972]
 
@@ -44,4 +44,4 @@ tile_map_data = PackedByteArray("AAAAABMAAAACAAIAAAABABMAAAACAAIAAAACABMAAAACAAI
 tile_set = SubResource("TileSet_8mpmi")
 
 [node name="CharacterBody2D" parent="." unique_id=1882459858 instance=ExtResource("2_n1k6a")]
-position = Vector2(46, 527)
+position = Vector2(46, 503)

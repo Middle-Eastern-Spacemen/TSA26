@@ -1,9 +1,13 @@
 extends CharacterBody2D
 
+@onready var spr: AnimatedSprite2D = $Sprite2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+func play_anim(c,anim):
+	if c:
+		spr.play(anim)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -11,15 +15,24 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("up") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-
+	var can_change_anim = true
+	if velocity.y > 0:
+		play_anim(true,"fall")
+		print("ahhh!!!", spr.frame)
+		can_change_anim = false
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
+		if can_change_anim:
+			play_anim(can_change_anim,"move")
+		spr.flip_h = direction < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+		if can_change_anim:
+			play_anim(can_change_anim,"default")
+	
 	move_and_slide()
