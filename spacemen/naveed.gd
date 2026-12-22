@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var spr: AnimatedSprite2D = $Sprite2D
 @export var has_parallax: bool = false
-@export var parallax_speed: float = 5
+@export var parallax_speed: float = 15
 @onready var world: Node2D = $".."
 
 
