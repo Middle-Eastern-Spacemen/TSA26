@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var spr: AnimatedSprite2D = $Sprite2D
+@onready var spr: AnimatedSprite2D = $AnimatedSprite2D
 @export var has_parallax: bool = false
 @export var parallax_speed: float = 15
 @onready var world: Node2D = $".."
@@ -30,7 +30,6 @@ func _physics_process(delta: float) -> void:
 	var can_change_anim = true
 	if velocity.y > 0:
 		play_anim(true,"fall")
-		print("ahhh!!!", spr.frame)
 		can_change_anim = false
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.

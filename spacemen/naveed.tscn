@@ -72,7 +72,7 @@ height = 92.0
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1882459858]
 script = ExtResource("1_hwt5a")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=130437012]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=130437012]
 texture_filter = 1
 position = Vector2(3, 7.1525574e-07)
 scale = Vector2(5.5, 5.5000005)
