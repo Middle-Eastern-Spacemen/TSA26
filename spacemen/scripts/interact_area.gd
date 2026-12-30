@@ -2,7 +2,8 @@ extends Node2D
 
 @export_enum ("E", "Click") var interact_method : int
 @export var item_giver : bool = false
-@export var requires_item : bool = false
+@export var requires_item : bool = false # essentially pointless atp
+@export var item_name : String
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 var char_in_area : bool = false
@@ -24,4 +25,4 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and char_in_area:
 		if event.is_action_pressed("interact"):
 			print("Mission success! Target has interacted with the area.")
-			emit_signal("interacted")
+			emit_signal("interacted",item_name)

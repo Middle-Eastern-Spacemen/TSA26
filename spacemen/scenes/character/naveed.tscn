@@ -1,32 +1,32 @@
 [gd_scene format=3 uid="uid://b77kbsvb4ax85"]
 
-[ext_resource type="Script" uid="uid://drh82h23nmwn1" path="res://naveed.gd" id="1_hwt5a"]
-[ext_resource type="Texture2D" uid="uid://dxoth8kgx6rua" path="res://assets/character/idle_sheet.png" id="2_7tyde"]
-[ext_resource type="Texture2D" uid="uid://cp4mtabwaitqc" path="res://assets/character/fall-sheet.png" id="3_wkwej"]
-[ext_resource type="Texture2D" uid="uid://b7wtw7tunkufe" path="res://assets/desert/walk_sheet.png" id="4_qa0o2"]
+[ext_resource type="Script" uid="uid://drh82h23nmwn1" path="res://scripts/character/naveed.gd" id="1_gtjdl"]
+[ext_resource type="Texture2D" uid="uid://dxoth8kgx6rua" path="res://assets/character/idle_sheet.png" id="2_db208"]
+[ext_resource type="Texture2D" uid="uid://cp4mtabwaitqc" path="res://assets/character/fall-sheet.png" id="3_snb88"]
+[ext_resource type="Texture2D" uid="uid://b7wtw7tunkufe" path="res://assets/desert/walk_sheet.png" id="4_tv50t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ubpw"]
-atlas = ExtResource("2_7tyde")
+atlas = ExtResource("2_db208")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_atm1m"]
-atlas = ExtResource("2_7tyde")
+atlas = ExtResource("2_db208")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b4m6t"]
-atlas = ExtResource("3_wkwej")
+atlas = ExtResource("3_snb88")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ce7cy"]
-atlas = ExtResource("3_wkwej")
+atlas = ExtResource("3_snb88")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ob61q"]
-atlas = ExtResource("4_qa0o2")
+atlas = ExtResource("4_tv50t")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_64881"]
-atlas = ExtResource("4_qa0o2")
+atlas = ExtResource("4_tv50t")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8mpmi"]
@@ -69,8 +69,8 @@ animations = [{
 radius = 14.0
 height = 92.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1882459858]
-script = ExtResource("1_hwt5a")
+[node name="Player" type="CharacterBody2D" unique_id=1882459858]
+script = ExtResource("1_gtjdl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=130437012]
 texture_filter = 1
