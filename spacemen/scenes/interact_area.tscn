@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dw0yjjc7tu6r1"]
+
+[ext_resource type="Texture2D" uid="uid://c6jr04d0ws0ee" path="res://assets/world/gui/keybox.png" id="1_7dxay"]
+[ext_resource type="Script" uid="uid://tpo2ym0ep44y" path="res://scripts/interact_area.gd" id="1_rbxfc"]
+[ext_resource type="Texture2D" uid="uid://dqxqjv20m70gt" path="res://assets/world/gui/E-key.png" id="2_rbxfc"]
+[ext_resource type="Script" uid="uid://djc10gpscgrtw" path="res://scripts/gui/key.gd" id="3_sumon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mpmi"]
+size = Vector2(52, 106)
+
+[node name="InteractArea" type="Node2D" unique_id=2024551468]
+z_index = 999
+z_as_relative = false
+script = ExtResource("1_rbxfc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=925853239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=229020127]
+position = Vector2(26, 53)
+shape = SubResource("RectangleShape2D_8mpmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1719546645]
+visible = false
+z_index = 4
+texture_filter = 1
+position = Vector2(19, 43)
+texture = ExtResource("1_7dxay")
+centered = false
+
+[node name="key" type="Sprite2D" parent="Sprite2D" unique_id=541930806]
+texture_filter = 1
+texture = ExtResource("2_rbxfc")
+centered = false
+script = ExtResource("3_sumon")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
